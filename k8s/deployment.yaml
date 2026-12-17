@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployement
+
+metadata:
+  name: java-maven-app
+  namespace: java-app
+
+spec:
+  replicas: 2
+
+  selector:
+     matchlabels:
+      app-labels: java-maven-app
+
+  template:
+    metadata:
+      labels:
+        app: java-maven-app
+
+
+    spec:
+      containers:
+        - name: java-maven-app
+          image: nginx:1.27
+          ports:
+            -   containerPorts: 80
